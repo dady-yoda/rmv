@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="All donors who have contributed to the Rotaract Club of RMV Menstrual Hygiene Kit Drive." />
+  <title>All Donors | Rotaract Club of RMV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="donors.css" />
+</head>
+<body>
+  <div class="page-header">
+    <a href="index.html" class="back-link">← Back to Home</a>
+    <h1>All Donors</h1>
+    <p>Every contribution counts. Thank you for empowering women.</p>
+  </div>
+
+  <div class="container">
+    <div class="search-bar">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search donor by name..." aria-label="Search donors" />
+    </div>
+
+    <div class="donors-list">
+      <div class="dl-header">
+        <span>Rank</span>
+        <span>Name</span>
+        <span>Amount</span>
+        <span>Kits Donated</span>
+      </div>
+      <div id="allDonorsList"></div>
+    </div>
+  </div>
+
+  <script>
+    const DONORS = [
+      { name: 'Ananya Krishnamurthy', amount: 5000 },
+      { name: 'Sneha Reddy',          amount: 4500 },
+      { name: 'Rohit Sharma',         amount: 3750 },
+      { name: 'Vijay Anand',          amount: 3000 },
+      { name: 'Priya Nair',           amount: 2500 },
+      { name: 'Suresh Babu',          amount: 2000 },
+      { name: 'Kavitha Gowda',        amount: 1800 },
+      { name: 'Meera Venkatesh',      amount: 1500 },
+      { name: 'Aditya Rao',           amount: 1250 },
+      { name: 'Lakshmi Sundaram',     amount: 1000 },
+      { name: 'Kiran Kumar',          amount:  750 },
+      { name: 'Divya Menon',          amount:  500 },
+      { name: 'Rajan Pillai',         amount:  600 },
+      { name: 'Pooja Iyer',           amount:  300 },
+      { name: 'Arjun Patil',          amount:  100 },
+    ];
+    const KIT_PRICE = 250;
+
+    const sorted = [...DONORS].sort((a, b) => b.amount - a.amount);
+    let filtered = [...sorted];
+
+    function render(list) {
+      const container = document.getElementById('allDonorsList');
+      container.innerHTML = list.length ? '' : '<div style="padding:32px;text-align:center;color:#888">No donors found.</div>';
+      list.forEach((d, i) => {
+        const kits = (d.amount / KIT_PRICE).toFixed(1);
+        const el = document.createElement('div');
+        el.className = 'dl-row';
+        el.innerHTML = `
+          <div class="dl-rank">${i + 1}</div>
+          <div class="dl-name">${d.name}</div>
+          <div class="dl-amount">₹${Number(d.amount).toLocaleString('en-IN')}</div>
+          <div class="dl-kits">${kits} Kit${parseFloat(kits) !== 1 ? 's' : ''}</div>
+        `;
+        container.appendChild(el);
+      });
+    }
+
+    render(sorted);
+
+    document.getElementById('searchInput').addEventListener('input', function () {
+      const q = this.value.trim().toLowerCase();
+      render(sorted.filter(d => d.name.toLowerCase().includes(q)));
+    });
+  </script>
+</body>
+</html>

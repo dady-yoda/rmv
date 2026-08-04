@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rotaract Club of RMV – Help us provide menstrual hygiene kits to rural women. One kit costs ₹250. Your donation makes a real difference." />
+  <title>Empower Women | Rotaract Club of RMV – Menstrual Hygiene Drive</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Razorpay SDK (loaded on demand) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+
+        <span class="nav-title">Rotaract RMV</span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#donors">Donors</a></li>
+        <li><a href="#kit">Kit Details</a></li>
+        <li><a href="#donate" class="nav-cta">Donate Now</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       HERO SECTION
+  ═══════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Rotaract Club of RMV · Active Drive 2026
+      </div>
+      <h1 class="hero-headline">
+        Empower a Woman.<br/>
+        <span class="headline-accent">Donate a Menstrual Kit.</span>
+      </h1>
+      <p class="hero-subtext">
+        We are on a mission to bring dignity and health to rural women across Karnataka.
+        Each ₹250 kit contains eco-friendly sanitary pads, hygiene essentials, and a
+        menstrual health education booklet — everything a woman needs for a month of
+        safe, dignified hygiene.
+      </p>
+      <div class="hero-stat-row">
+        <div class="hero-stat">
+          <span class="stat-number" data-target="1240">0</span>
+          <span class="stat-label">Kits Distributed</span>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <span class="stat-number" data-target="87">0</span>
+          <span class="stat-label">Villages Reached</span>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <span class="stat-number" data-target="320">0</span>
+          <span class="stat-label">Donors</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a href="#donate" class="btn btn-primary btn-lg">
+          Donate ₹250 Now
+        </a>
+        <a href="#kit" class="btn btn-ghost btn-lg">
+          What's in the Kit? ↓
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll-cue">
+      <span>Scroll to learn more</span>
+      <div class="scroll-arrow">↓</div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       IMPACT TICKER STRIP
+  ═══════════════════════════════════════════ -->
+  <div class="impact-strip">
+    <div class="strip-track">
+      <span>1 Kit = ₹250</span>
+      <span>Eco-Friendly Pads</span>
+      <span>Health Education</span>
+      <span>Hygiene Essentials</span>
+      <span>Rural Outreach</span>
+      <span>Dignity for All</span>
+      <span>1 Kit = ₹250</span>
+      <span>Eco-Friendly Pads</span>
+      <span>Health Education</span>
+      <span>Hygiene Essentials</span>
+      <span>Rural Outreach</span>
+      <span>Dignity for All</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       TOP DONORS LEADERBOARD
+  ═══════════════════════════════════════════ -->
+  <section class="section donors-section" id="donors">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Hall of Kindness</span>
+        <h2 class="section-title">Top 10 Donors</h2>
+        <p class="section-subtitle">These incredible people are changing lives one kit at a time.</p>
+      </div>
+
+      <div class="leaderboard">
+        <div class="leaderboard-header">
+          <span>Rank</span>
+          <span>Donor</span>
+          <span>Amount</span>
+          <span>Kits Donated</span>
+        </div>
+        <div class="leaderboard-body" id="leaderboardBody">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="donors-footer">
+        <a href="all-donors.html" class="btn btn-outline" id="showAllBtn">
+          Show All Donors
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       KIT SPECIFICATIONS SECTION
+  ═══════════════════════════════════════════ -->
+  <section class="section kit-section" id="kit">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What You're Funding</span>
+        <h2 class="section-title">What's in the ₹250 Kit?</h2>
+        <p class="section-subtitle">Every kit is carefully curated to provide complete menstrual health support for one month.</p>
+      </div>
+
+      <div class="kit-grid">
+
+        <!-- Card 1 -->
+        <div class="kit-card" id="kitCard1">
+          <div class="kit-card-icon">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="30" fill="url(#g1)" opacity="0.15"/>
+              <path d="M20 28c0-6.627 5.373-12 12-12s12 5.373 12 12v8c0 6.627-5.373 12-12 12S20 42.627 20 36v-8z" fill="url(#g1)"/>
+              <path d="M26 30h12M26 34h12M26 38h8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              <path d="M32 16v-4M28 17l-2-3.5M36 17l2-3.5" stroke="url(#g1)" stroke-width="1.5" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="g1" x1="20" y1="12" x2="44" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#c2185b"/>
+                  <stop offset="1" stop-color="#e91e8c"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="kit-card-badge">Eco-Friendly</div>
+          <h3 class="kit-card-title">Reusable Sanitary Pads</h3>
+          <p class="kit-card-desc">
+            Washable, biodegradable cloth pads that last up to 2 years. 
+            Gentle on skin, planet-friendly, and a long-term investment in a woman's health.
+          </p>
+          <ul class="kit-features">
+            <li>✓ 5 reusable pads per kit</li>
+            <li>✓ Made from soft organic cotton</li>
+            <li>✓ Leak-proof inner layer</li>
+            <li>✓ Saves ₹3,000/year per woman</li>
+          </ul>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="kit-card featured" id="kitCard2">
+          <div class="kit-card-icon">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="30" fill="url(#g2)" opacity="0.15"/>
+              <rect x="18" y="22" width="28" height="24" rx="4" fill="url(#g2)"/>
+              <path d="M24 22v-4a8 8 0 0116 0v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="32" cy="34" r="3" fill="white"/>
+              <path d="M32 37v5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="g2" x1="18" y1="18" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#ad1457"/>
+                  <stop offset="1" stop-color="#c2185b"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="kit-card-badge popular">Most Needed</div>
+          <h3 class="kit-card-title">Hygiene Essentials Pack</h3>
+          <p class="kit-card-desc">
+            A complete personal hygiene bundle that helps women maintain cleanliness 
+            and dignity throughout their cycle with quality products.
+          </p>
+          <ul class="kit-features">
+            <li>✓ Antibacterial intimate wash soap</li>
+            <li>✓ 1 pair of clean undergarments</li>
+            <li>✓ Waterproof zip pouch for storage</li>
+            <li>✓ Disposal bags (biodegradable)</li>
+          </ul>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="kit-card" id="kitCard3">
+          <div class="kit-card-icon">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="30" fill="url(#g3)" opacity="0.15"/>
+              <rect x="16" y="14" width="26" height="34" rx="3" fill="url(#g3)"/>
+              <rect x="22" y="10" width="26" height="34" rx="3" fill="url(#g3)" opacity="0.7"/>
+              <path d="M26 22h12M26 27h12M26 32h8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="40" cy="44" r="8" fill="#e91e8c"/>
+              <path d="M37 44l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="g3" x1="16" y1="10" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#880e4f"/>
+                  <stop offset="1" stop-color="#c2185b"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="kit-card-badge">Empowering</div>
+          <h3 class="kit-card-title">Education Booklet</h3>
+          <p class="kit-card-desc">
+            A beautifully illustrated, regionally translated booklet on menstrual health, 
+            busting myths and empowering women with knowledge.
+          </p>
+          <ul class="kit-features">
+            <li>✓ Available in 5 regional languages</li>
+            <li>✓ Hygiene & nutrition tips</li>
+            <li>✓ Myth-busting illustrated guide</li>
+            <li>✓ Emergency contact resources</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       IMPACT STORY BAND
+  ═══════════════════════════════════════════ -->
+  <div class="quote-band">
+    <div class="container quote-inner">
+      <span class="quote-mark">"</span>
+      <blockquote>
+        Before this kit, I missed school every month. Now I don't miss a single day.
+      </blockquote>
+      <cite>— Kavitha, 16, Dharwad District</cite>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       DONATE NOW SECTION
+  ═══════════════════════════════════════════ -->
+  <section class="section donate-section" id="donate">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Make a Difference Today</span>
+        <h2 class="section-title">Donate Now</h2>
+        <p class="section-subtitle">Every rupee you contribute goes directly to the hands that need it most.</p>
+      </div>
+
+      <div class="donate-card">
+        <div class="donate-left">
+          <h3 class="donate-sub-heading">Choose a kit count</h3>
+          <div class="quick-select-row" id="quickSelectRow">
+            <button class="quick-btn active" data-amount="250" id="qbtn1">
+              <span class="qbtn-kits">1 Kit</span>
+              <span class="qbtn-price">₹250</span>
+            </button>
+            <button class="quick-btn" data-amount="1250" id="qbtn5">
+              <span class="qbtn-kits">5 Kits</span>
+              <span class="qbtn-price">₹1,250</span>
+            </button>
+            <button class="quick-btn" data-amount="2500" id="qbtn10">
+              <span class="qbtn-kits">10 Kits</span>
+              <span class="qbtn-price">₹2,500</span>
+            </button>
+            <button class="quick-btn" data-amount="5000" id="qbtn20">
+              <span class="qbtn-kits">20 Kits</span>
+              <span class="qbtn-price">₹5,000</span>
+            </button>
+          </div>
+
+          <h3 class="donate-sub-heading mt-24">Or enter a custom amount</h3>
+          <div class="input-group">
+            <span class="input-prefix">₹</span>
+            <input
+              type="number"
+              id="customAmount"
+              class="donate-input"
+              placeholder="e.g. 750"
+              min="1"
+              aria-label="Custom donation amount in rupees"
+            />
+          </div>
+
+          <div class="kit-preview-box" id="kitPreviewBox">
+            <div class="kit-preview-icon" style="display:none"></div>
+            <div class="kit-preview-text">
+              <span class="kit-preview-label">You are sponsoring</span>
+              <span class="kit-preview-count" id="kitCount">1 Kit</span>
+            </div>
+            <div class="kit-preview-impact" id="kitImpact">= 1 woman for 1 month</div>
+          </div>
+        </div>
+
+        <div class="donate-right">
+          <div class="donate-summary" id="donateSummary">
+            <div class="summary-row">
+              <span>Donation Amount</span>
+              <span class="summary-amount" id="summaryAmount">₹250</span>
+            </div>
+            <div class="summary-row">
+              <span>Kits Funded</span>
+              <span class="summary-kits" id="summaryKits">1.0 Kits</span>
+            </div>
+            <div class="summary-row">
+              <span>Tax Exemption</span>
+              <span class="summary-tax">80G Applicable</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row total">
+              <span>Women Helped</span>
+              <span class="summary-women" id="summaryWomen">1</span>
+            </div>
+          </div>
+
+          <button class="btn btn-donate" id="donateBtn" onclick="initiateDonation()">
+            <span class="donate-btn-text">Donate Now</span>
+            <span class="donate-btn-sub" id="donateBtnSub">Donate ₹250 Securely</span>
+          </button>
+
+          <div class="donate-trust">
+            <div class="trust-item">SSL Secured</div>
+            <div class="trust-item">Razorpay</div>
+            <div class="trust-item">80G Tax Exempt</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+
+        <span class="footer-name">Rotaract Club of RMV</span>
+      </div>
+      <p class="footer-tagline">Serving communities. Empowering women. Changing lives.</p>
+      <div class="footer-links">
+        <a href="#">About Us</a>
+        <a href="#">Our Projects</a>
+        <a href="all-donors.html">All Donors</a>
+        <a href="#">Contact</a>
+      </div>
+      <p class="footer-copy">© 2026 Rotaract Club of RMV. All rights reserved. | CIN: U88900KA2023NPL0001</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
